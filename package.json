@@ -27,6 +27,6 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "concurrently": "^10.0.7"
+    "concurrently": "^10.1.0"
   }
 }
