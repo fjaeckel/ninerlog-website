@@ -57,8 +57,12 @@ src/
 
 The texts are Markdown files in `legal/privacy/` and `legal/terms/`, one per
 version and language: `YYYY-MM-DD.de.md` and `YYYY-MM-DD.en.md`. The date is the
-version and the day it takes effect. `scripts/build-legal.mjs` renders the newest
-version into `/privacy` and `/terms`.
+version and the day it takes effect. `scripts/build-legal.mjs` puts the version in
+effect on the day of the build into `/privacy` and `/terms`, and a later one below
+it as upcoming. The site is rebuilt every night, so the switch needs no commit.
+Until the first dated version takes effect, the pages show the text in
+`src/partials/legal-previous/`; delete that folder afterwards. To preview a date:
+`LEGAL_TODAY=2027-01-31 npm run build`.
 
 The API of the public service serves the same folder (`LEGAL_DOCS_PATH`). It
 asks users to accept the version in effect and shows them what changed, so:

@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # The privacy policy and terms switch versions by date.
+  schedule:
+    - cron: '10 0 * * *'
   workflow_dispatch:
 
 permissions:
@@ -50,6 +53,7 @@ jobs:
   # successful Pages deployment — never on a failed or skipped one.
   indexnow:
     needs: deploy
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     env:
       # IndexNow keys are public by design (the same value is hosted at

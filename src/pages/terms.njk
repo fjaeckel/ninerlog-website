@@ -7,20 +7,10 @@
 
 {% block content %}
 
-{# The text lives in legal/terms/ and is rendered by scripts/build-legal.mjs. #}
+{# The text lives in legal/terms/ and is laid out by scripts/build-legal.mjs. #}
 <section class="bg-white dark:bg-navy-950 py-12 lg:py-20">
   <div class="prose prose-slate prose-lg dark:prose-invert prose-sky prose-h1:text-3xl sm:prose-h1:text-5xl wrap-break-word max-w-prose mx-auto px-4">
-    <p class="text-sm">
-      <a href="#de" lang="de">Deutsch</a> &middot; <a href="#en" lang="en">English</a> &middot;
-      <a href="https://github.com/fjaeckel/ninerlog-website/tree/main/legal/terms">Alle Fassungen / All versions</a>
-    </p>
-    <article lang="de">
-      {% include "partials/legal/terms.de.html" %}
-    </article>
-    <hr class="my-12 border-slate-300 dark:border-navy-700" />
-    <article lang="en">
-      {% include "partials/legal/terms.en.html" %}
-    </article>
+    {% include "partials/legal/terms.html" %}
   </div>
 </section>
 
