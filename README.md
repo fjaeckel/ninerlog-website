@@ -53,6 +53,26 @@ src/
 └── input.css            # Tailwind directives + custom CSS
 ```
 
+## Privacy policy and terms
+
+The texts are Markdown files in `legal/privacy/` and `legal/terms/`, one per
+version and language: `YYYY-MM-DD.de.md` and `YYYY-MM-DD.en.md`. The date is the
+version and the day it takes effect. `scripts/build-legal.mjs` puts the version in
+effect on the day of the build into `/privacy` and `/terms`, and a later one below
+it as upcoming. The site is rebuilt every night, so the switch needs no commit.
+Until the first dated version takes effect, the pages show the text in
+`src/partials/legal-previous/`; delete that folder afterwards. To preview a date:
+`LEGAL_TODAY=2027-01-31 npm run build`.
+
+The API of the public service serves the same folder (`LEGAL_DOCS_PATH`). It
+asks users to accept the version in effect and shows them what changed, so:
+
+- **Never edit a version that is in effect.** Add new files with a new date and
+  keep the old ones; the changes are computed between them.
+- Always add both languages.
+- Leave numbers out of headings. Inserting a section would show all later
+  headings as changed.
+
 ## Light and dark
 
 Three modes: **system** (the default — no stored preference), **light** and
